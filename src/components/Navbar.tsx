@@ -4,7 +4,8 @@ const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
-  { to: '/wander', label: 'Wander' },
+  // Hidden until Wander is finished — see TODO.md
+  // { to: '/wander', label: 'Wander' },
 ]
 
 export default function Navbar() {
