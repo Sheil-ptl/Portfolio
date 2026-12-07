@@ -3,7 +3,7 @@
 // projects.ts automatically; only the bits below are set by hand.
 
 export const OPEN_TO =
-  'New-grad roles from May 2027 — open to anything, especially ML, data, and backend.'
+  'New-grad roles May 2027 onwards:\nOpen to anything, especially ML, data, and backend.'
 
 export const EDUCATION = {
   degree: 'BComp (Honours), Computer Science',
@@ -15,7 +15,7 @@ export const EDUCATION = {
 // Project ids (from projects.ts) shown as "Building" under Currently
 export const NOW_BUILDING_IDS = ['pyxis']
 
-// How many featured projects to show under Recent launches
+// How many top-ranked projects (rank.all) to show under Recent launches
 export const RECENT_LAUNCH_COUNT = 3
 
 export const TOOLKIT = [

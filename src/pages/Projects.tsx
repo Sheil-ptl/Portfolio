@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import ParticleField from '../components/ParticleField'
-import { PROJECTS } from '../lib/projects'
-import type { Project, ProjectCategory } from '../lib/projects'
+import { countFor, projectsFor } from '../lib/projects'
+import type { Project, ProjectView } from '../lib/projects'
 
-type Filter = 'all' | ProjectCategory
+type Filter = ProjectView
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -19,31 +19,14 @@ const LINK_LABELS: Record<keyof NonNullable<Project['links']>, string> = {
   paper: 'Paper',
 }
 
-// How many matching projects get the big panel when a filter is active
-const FILTERED_FLAGSHIP_COUNT = 2
-
 const PILL_CLASS =
   'inline-block rounded-lg bg-gray-800 px-4 py-2 text-sm text-gray-200 no-underline transition hover:bg-white hover:text-black'
-
-function matches(project: Project, filter: Filter): boolean {
-  return filter === 'all' || project.categories.includes(filter)
-}
-
-function countFor(filter: Filter): number {
-  return PROJECTS.filter((p) => matches(p, filter)).length
-}
 
 export default function Projects() {
   const [filter, setFilter] = useState<Filter>('all')
   const reduceMotion = useReducedMotion()
-  const visible = PROJECTS.filter((p) => matches(p, filter))
-  // 'All' uses the featured flag; a filtered view promotes its top matches
-  // (file order) so every filter opens with flagship panels.
-  const featured =
-    filter === 'all'
-      ? visible.filter((p) => p.featured)
-      : visible.slice(0, FILTERED_FLAGSHIP_COUNT)
-  const others = visible.filter((p) => !featured.includes(p))
+  // ranked per view in projects.ts; top N become flagship panels
+  const { flagship, others } = projectsFor(filter)
 
   const itemMotion = {
     initial: { opacity: 0, y: reduceMotion ? 0 : 16 },
@@ -98,7 +81,7 @@ export default function Projects() {
 
         <div className="flex flex-col gap-8">
           <AnimatePresence mode="popLayout" initial={false}>
-            {featured.map((project) => (
+            {flagship.map((project) => (
               <motion.div key={project.id} layout={!reduceMotion} {...itemMotion}>
                 <FeaturedProject project={project} />
               </motion.div>
@@ -121,7 +104,7 @@ export default function Projects() {
           </section>
         )}
 
-        {visible.length === 0 && (
+        {flagship.length === 0 && (
           <p className="text-sm text-gray-500">Nothing in this category yet — check back soon.</p>
         )}
       </main>

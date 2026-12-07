@@ -37,7 +37,7 @@ export default function Home() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="font-space-grotesk text-3xl md:text-5xl font-bold text-white mb-6 text-left"
         >
-          I like space, do you like space?
+          I like space, do you?
         </motion.h1>
 
         <motion.div

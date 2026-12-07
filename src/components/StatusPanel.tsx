@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { EXPERIENCES, isCurrent, sortByRecent } from '../lib/experience'
-import { PROJECTS } from '../lib/projects'
+import { PROJECTS, projectsFor } from '../lib/projects'
 import {
   EDUCATION,
   NOW_BUILDING_IDS,
@@ -11,7 +11,8 @@ import {
 
 const CURRENT_ROLES = sortByRecent(EXPERIENCES).filter(isCurrent)
 const NOW_BUILDING = PROJECTS.filter((p) => NOW_BUILDING_IDS.includes(p.id))
-const RECENT_LAUNCHES = PROJECTS.filter((p) => p.featured).slice(0, RECENT_LAUNCH_COUNT)
+const { flagship, others } = projectsFor('all')
+const RECENT_LAUNCHES = [...flagship, ...others].slice(0, RECENT_LAUNCH_COUNT)
 
 const PILL_CLASS =
   'inline-block rounded-lg bg-gray-800 px-4 py-2 text-sm text-gray-200 no-underline transition hover:bg-white hover:text-black'
@@ -50,7 +51,7 @@ export default function StatusPanel() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 rounded-md border border-cyan-400/30 px-3 py-2 text-sm text-gray-200">
+          <p className="mt-4 whitespace-pre-line rounded-md border border-cyan-400/30 px-3 py-2 text-sm text-gray-200">
             <span className="text-cyan-400">Open to: </span>
             {OPEN_TO}
           </p>
