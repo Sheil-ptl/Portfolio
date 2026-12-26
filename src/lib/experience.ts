@@ -148,6 +148,23 @@ export const EXPERIENCES: Experience[] = [
     tags: ['Python', 'Teaching', 'Redmine'],
   },
   {
+    id: 'outline-program-facilitator',
+    role: 'Program Facilitator',
+    org: 'OUTline, University of Guelph',
+    orgShort: 'OUTline',
+    location: 'Guelph, ON',
+    start: '2025-08',
+    end: CURRENT,
+    category: 'beyond',
+    summary:
+      'I run events that help students connect with their community and find out what support is out there for them.',
+    highlights: [
+      'Run events for 10–30 people each, together with support systems at the university and around Guelph',
+      'Help students learn about the options and resources available to them',
+    ],
+    tags: ['Event Planning', 'Facilitation', 'Community'],
+  },
+  {
     id: 'return-of-the-dragon',
     role: 'Coaching Staff',
     org: 'Return of the Dragon Martial Arts',
