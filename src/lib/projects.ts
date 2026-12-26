@@ -12,7 +12,7 @@
 // - image is optional; flagship projects without one show a placeholder.
 //   Put images in src/assets/ and import them at the top of this file.
 
-export type ProjectCategory = 'ml' | 'backend' | 'frontend'
+export type ProjectCategory = 'ml' | 'backend' | 'frontend' | 'space'
 export type ProjectView = 'all' | ProjectCategory
 
 // How many top-ranked projects get the big panel in each view
@@ -62,24 +62,24 @@ export const PROJECTS: Project[] = [
     id: 'pyxis',
     title: 'Pyxis',
     tagline: "A stargazing companion app that tells you when it's worth looking up.",
-    period: 'Oct 2026 – Present',
-    rank: { all: 3, frontend: 1, backend: 2 },
-    categories: ['frontend', 'backend'],
+    period: 'Sep 2026 – Present',
+    rank: { all: 4, frontend: 1, backend: 2, space: 2 },
+    categories: ['frontend', 'backend', 'space'],
     highlights: [
       'Led a 5-person team from concept to a working MVP demo by planning the project, splitting work into GitLab feature branches, and integrating auth, location, calendar, and navigation into main through merge requests',
       "Told users when it's worth looking up with a 0–100 visibility score by designing a model that combines cloud cover, precipitation chance, light pollution (Bortle scale), and time of day",
-      'Helped users plan around upcoming sightings by building celestial event tracking that surfaces events on an in-app calendar',
+      'Helped users plan around upcoming sightings by using Julian dates and astronomical calculations to work out which events are visible each night, surfaced on an in-app calendar',
       'Laid the authentication foundation by configuring Firebase for the Flutter app and writing the core Firebase Auth service',
     ],
-    tags: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'GitLab'],
+    tags: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'Open-Meteo', 'GitLab CI/CD'],
   },
   {
     id: 'nyc-opendata-heatmap',
     title: 'NYC OpenData Heatmap',
-    tagline: 'A live geospatial heatmap of New York City data, built for civic analysts.',
+    tagline: 'A geospatial heatmap of New York City 311 requests, built for civic analysts.',
     period: 'Jan – Apr 2026',
-    rank: { all: 2, backend: 1, frontend: 3 },
-    categories: ['backend', 'frontend'],
+    rank: { all: 3, backend: 1, frontend: 3, space: 3 },
+    categories: ['backend', 'frontend', 'space'],
     highlights: [
       'Kept heatmap data no more than 3 hours stale by building a scheduled job that fetches NYC OpenData records and stores them with Spring Data JPA',
       'Gave civic analysts a geospatial heatmap of New York City data by developing RESTful API endpoints in Java and Spring Boot',
@@ -92,12 +92,78 @@ export const PROJECTS: Project[] = [
     title: 'SOCIS Incubator Platform',
     tagline: 'The home base for a program connecting students with recruiters, researchers, and faculty.',
     period: '2026 – Present',
-    rank: { all: 4, frontend: 2, backend: 3 },
-    categories: ['frontend', 'backend'],
+    rank: { all: 5, frontend: 2 },
+    categories: ['frontend'],
     highlights: [
-      "Laid the groundwork for SOCIS's upcoming Incubator Program, bringing recruiters, researchers, and faculty together with students, by building a full-stack platform with Next.js, TypeScript, and Supabase (PostgreSQL)",
+      "Helped lay the groundwork for SOCIS's upcoming Incubator Program, bringing recruiters, researchers, and faculty together with students, by working on the frontend and CI/CD of a Next.js, TypeScript, and Supabase platform",
     ],
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'CI/CD'],
+  },
+  {
+    id: 'aurora-tracker',
+    title: 'Aurora Tracker',
+    tagline: 'Ranks 20 dark-sky sites around Guelph for aurora viewing tonight.',
+    headline: '20 sites · live space-weather data',
+    period: 'Oct 2026 – Present',
+    rank: { all: 2, space: 1, backend: 4 },
+    categories: ['space', 'backend'],
+    highlights: [
+      'Ranked 20 dark-sky sites by darkness and road access by combining VIIRS satellite nighttime-light data with 10,352 OpenStreetMap road segments in ArcGIS Pro',
+      'Scored each site for the night ahead by pulling the NOAA Kp index, the Ovation aurora forecast, and hourly cloud cover in Python, with cached fallbacks for when an API is down',
+      'Put the rankings on a map by publishing an ArcGIS Online layer and dashboard, refreshed with a single command',
+    ],
+    learned:
+      'ArcGIS, which is why I started it. Also, satellites looking down miss the skyglow from nearby towns, so darkness data has blind spots.',
+    tags: ['Python', 'ArcGIS Pro', 'ArcGIS Online', 'VIIRS', 'NOAA SWPC', 'OpenStreetMap'],
+    links: {
+      github: 'https://github.com/Sheil-ptl/aurora-tracker',
+    },
+  },
+  {
+    id: 'algebro',
+    title: 'Algebro',
+    tagline: 'An algebra tutor for high-school classes, with one side for teachers and one for students.',
+    period: 'Sep – Dec 2025',
+    rank: { all: 6, backend: 3, frontend: 4 },
+    categories: ['backend', 'frontend'],
+    highlights: [
+      'Let teachers manage classes and problem sets while students work through them by writing most of the backend and a dual Tkinter interface, then integrating the two',
+      'Cut down grading work and gave teachers real-time statistics on student mastery and class improvement inside the tool',
+      'Acted as technical lead on a 7-person team by delegating tasks and setting up the Git workflow, CI, and deployment',
+    ],
+    tags: ['Python', 'Tkinter', 'CI', 'Git'],
+    links: {
+      github: 'https://github.com/Sheil-ptl/Algebro',
+    },
+  },
+  {
+    id: 'job-search-pipeline',
+    title: 'Job-Search Pipeline',
+    tagline: 'Finds job postings, grades them against my profile, and drafts tailored applications.',
+    period: 'Dec 2026 – Present',
+    rank: { all: 7, backend: 5 },
+    categories: ['backend'],
+    highlights: [
+      'Pulled postings from Greenhouse, Lever, Ashby, and Workday into one deduplicated tracker with a scheduled daily scan by directing Claude Code, an AI coding agent, to build it in Python',
+      'Kept the output honest by writing the specs and rules the agent works under: never state anything missing from my profile, never submit an application, and respect site terms',
+      'Caught missing Mastercard, Intel, and Cisco postings by reviewing the output, which led to a fix in the Workday location filter',
+    ],
+    tags: ['Python', 'Claude Code', 'REST APIs', 'Specification Writing'],
+  },
+  {
+    id: 'breast-cancer-wdbc',
+    title: 'Breast Cancer Tumour Classification',
+    tagline: 'Can the shape of a cell nucleus tell you if a tumour is malignant? Mostly, yes.',
+    headline: 'Up to 96.5% accuracy',
+    period: 'Fall 2025',
+    rank: { all: 8, ml: 2 },
+    categories: ['ml'],
+    highlights: [
+      'Reached up to 96.5% accuracy classifying tumours as benign or malignant by building and comparing 8 supervised classifiers in scikit-learn on the 569-sample WDBC dataset',
+      'Compared LDA, SVM, decision tree, random forest, KNN, and logistic regression using 5-fold cross-validation, confusion matrices, and AIC/BIC model selection',
+      "Checked that the random forest's feature importance agreed with the team's mutual-information and SHAP rankings",
+    ],
+    tags: ['Python', 'Scikit-learn', 'pandas', 'NumPy'],
   },
   /*
   {

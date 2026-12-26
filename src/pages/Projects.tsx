@@ -11,6 +11,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'ml', label: 'ML & Data' },
   { value: 'backend', label: 'Backend' },
   { value: 'frontend', label: 'Frontend' },
+  { value: 'space', label: 'Space & Geo' },
 ]
 
 const LINK_LABELS: Record<keyof NonNullable<Project['links']>, string> = {

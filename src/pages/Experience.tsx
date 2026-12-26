@@ -3,12 +3,18 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import ParticleField from '../components/ParticleField'
 import {
   EXPERIENCES,
+  PROGRESS_BAR_LENGTH,
   formatDuration,
   formatYearMonth,
   isCurrent,
+  isUpcoming,
   sortByRecent,
 } from '../lib/experience'
-import type { Experience as ExperienceEntry, ExperienceCategory } from '../lib/experience'
+import type {
+  Experience as ExperienceEntry,
+  ExperienceCategory,
+  ExperienceProgress,
+} from '../lib/experience'
 
 type Filter = 'all' | ExperienceCategory
 
@@ -111,11 +117,28 @@ export default function Experience() {
   )
 }
 
+// Terminal-download-style bar. The bar is decorative; the text carries the meaning.
+function ProgressBar({ progress }: { progress: ExperienceProgress }) {
+  const bar = '#'.repeat(progress.filled).padEnd(PROGRESS_BAR_LENGTH, '-')
+
+  return (
+    <div className="mt-4 font-mono text-xs text-gray-400">
+      <p>
+        {progress.label}: <span className="text-cyan-400">{progress.status}</span>
+      </p>
+      <p aria-hidden="true" className="mt-1 text-gray-500">
+        [{bar}]
+      </p>
+    </div>
+  )
+}
+
 // On desktop, cards alternate sides of the centre rail and the dates sit
 // on the opposite side. On mobile everything stacks right of a left rail.
 function MissionEntry({ exp, cardSide }: { exp: ExperienceEntry; cardSide: 'left' | 'right' }) {
   const style = CATEGORY_STYLES[exp.category]
   const current = isCurrent(exp)
+  const upcoming = isUpcoming(exp)
   const cardLeft = cardSide === 'left'
 
   return (
@@ -146,8 +169,8 @@ function MissionEntry({ exp, cardSide }: { exp: ExperienceEntry; cardSide: 'left
       >
         <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-widest">
           <span className={style.text}>{style.label}</span>
-          <span className={current ? 'text-emerald-400' : 'text-gray-500'}>
-            {current ? 'Active' : 'Complete'}
+          <span className={current ? 'text-emerald-400' : upcoming ? 'text-white' : 'text-gray-500'}>
+            {current ? 'Active' : upcoming ? 'Upcoming' : 'Complete'}
           </span>
         </div>
 
@@ -177,6 +200,8 @@ function MissionEntry({ exp, cardSide }: { exp: ExperienceEntry; cardSide: 'left
             ))}
           </ul>
         )}
+
+        {exp.progress && <ProgressBar progress={exp.progress} />}
 
         {exp.tags && exp.tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
